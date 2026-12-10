@@ -1,0 +1,475 @@
+
+:root {
+    --fondo: #080c16;
+    --tarjeta: #111827;
+    --azul: #38bdf8;
+    --violeta: #8b5cf6;
+    --texto: #f1f5f9;
+    --texto-secundario: #94a3b8;
+    --verde: #22c55e;
+    --borde: #263449;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background: radial-gradient(
+        ellipse at top,
+        #17213b 0%,
+        #080c16 50%
+    );
+    background-attachment: fixed;
+}
+
+a {
+    text-decoration: none;
+}
+
+.ecard {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #151e30,
+        #0d1320
+    );
+    border: 1px solid var(--azul);
+    border-radius: 24px;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.12);
+    overflow: hidden;
+}
+
+.ecard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--azul),
+        var(--violeta),
+        transparent
+    );
+}
+
+.foto-perfil {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--azul);
+    padding: 4px;
+    background: var(--fondo);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.foto-perfil:hover {
+    transform: scale(1.06);
+}
+
+.etiqueta-sena {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--azul);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.nombre {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    color: var(--texto);
+    text-transform: uppercase;
+}
+
+.profesion {
+    color: var(--azul);
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 8px;
+    margin-bottom: 5px;
+}
+
+.ubicacion {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.codigo-qr {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    padding: 7px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 2px solid var(--azul);
+    transition: transform 0.3s ease;
+}
+
+.codigo-qr:hover {
+    transform: scale(1.07);
+}
+
+.texto-qr {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    margin-bottom: 0;
+}
+
+.redes-sociales a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--texto);
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.redes-sociales a:hover {
+    color: var(--azul);
+    border-color: var(--azul);
+    background: rgba(56, 189, 248, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.15);
+}
+
+.disponibilidad {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.punto-activo {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--verde);
+    box-shadow: 0 0 10px var(--verde);
+    animation: pulso 2s infinite;
+}
+
+@keyframes pulso {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 5px var(--verde);
+    }
+
+    50% {
+        opacity: 0.6;
+        box-shadow: 0 0 15px var(--verde);
+    }
+}
+
+.subtitulo {
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.titulo-portafolio {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--texto);
+}
+
+.descripcion-portafolio {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.tarjeta-proyecto {
+    background: linear-gradient(
+        145deg,
+        #151e2e,
+        #101624
+    );
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    color: var(--texto);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.tarjeta-proyecto:hover {
+    transform: translateY(-5px);
+    border-color: var(--azul);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12);
+}
+
+.tarjeta-proyecto .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+}
+
+.nombre-proyecto {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0;
+    line-height: 1.4;
+    color: var(--texto);
+}
+
+.nombre-proyecto span {
+    color: var(--azul);
+    margin-right: 3px;
+}
+
+.icono-proyecto {
+    color: var(--texto-secundario);
+    font-size: 23px;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.tarjeta-proyecto:hover .icono-proyecto {
+    color: var(--azul);
+}
+
+.descripcion-proyecto {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.btn-repositorio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-repositorio:hover {
+    background: linear-gradient(
+        135deg,
+        #3b82f6,
+        #8b5cf6
+    );
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.3);
+}
+
+.btn-repositorio i {
+    font-size: 12px;
+}
+
+.btn-ver-todos {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    color: var(--azul);
+    background: rgba(56, 189, 248, 0.05);
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-ver-todos:hover {
+    color: var(--fondo);
+    background: var(--azul);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.footer {
+    border-top: 1px solid var(--borde);
+    color: var(--texto-secundario);
+}
+
+.footer p {
+    font-size: 13px;
+}
+
+.footer h5 {
+    color: var(--texto);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.tecnologias {
+    flex-wrap: wrap;
+}
+
+.tecnologias span {
+    font-size: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tecnologias .bi-filetype-html {
+    color: #f97316;
+}
+
+.tecnologias .bi-filetype-css {
+    color: #38bdf8;
+}
+
+.tecnologias .bi-bootstrap-fill {
+    color: #a78bfa;
+}
+
+.footer hr {
+    border-color: var(--borde);
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.footer small {
+    font-size: 12px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--fondo);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--azul);
+}
+
+@media (min-width: 1200px) {
+    .container-fluid > .row > div {
+        max-width: 850px;
+    }
+}
+
+@media (max-width: 767px) {
+    .foto-perfil {
+        width: 110px;
+        height: 110px;
+    }
+
+    .codigo-qr {
+        width: 95px;
+        height: 95px;
+    }
+
+    .nombre {
+        font-size: 22px;
+    }
+
+    .profesion {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 575px) {
+    .ecard {
+        margin-top: 20px !important;
+        padding: 25px 18px !important;
+        border-radius: 20px;
+    }
+
+    .foto-perfil {
+        width: 125px;
+        height: 125px;
+        margin-bottom: 20px;
+    }
+
+    .informacion-personal {
+        text-align: center;
+    }
+
+    .nombre {
+        font-size: 27px;
+    }
+
+    .profesion {
+        font-size: 15px;
+    }
+
+    .codigo-qr {
+        width: 110px;
+        height: 110px;
+        margin-top: 20px;
+    }
+
+    .titulo-portafolio {
+        font-size: 23px;
+    }
+
+    .tarjeta-proyecto .card-body {
+        padding: 18px;
+    }
+
+    .redes-sociales a {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
